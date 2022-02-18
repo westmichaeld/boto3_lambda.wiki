@@ -208,7 +208,7 @@ import json
 def lambda_handler(event, context):
     first_name = event['first_name']
     last_name = event['last_name']
-    country = os.environm['COUNTRY']
+    country = os.environ['COUNTRY']
     
     return{
          'statusCode' : 200,
@@ -241,7 +241,7 @@ lambda_client = session.client('lambda')
 
 lambda_payload = '{"first_name" : "boto3", "last_name" : "lambda"}'
 
-res = lambda_client.invoke(FunctionName='get_full_name', InvocationType='RequestResponse', Payload='lambda_payload ')
+res = lambda_client.invoke(FunctionName='westy_python_lambda_func', InvocationType='RequestResponse', Payload=lambda_payload)
 
 print('Lambda return: ', end='')
 while True:
@@ -282,7 +282,7 @@ Click Edit to add a variable
 
 Next Click the Code Tab and modify the python file to read:
 
-![image](https://user-images.githubusercontent.com/11796644/154562069-3c7e7e18-f67c-4a81-bada-fa9db7a83ada.png)
+![image](https://user-images.githubusercontent.com/11796644/154714104-c6cb42e8-9959-4f8c-92a7-18e2570b3fab.png)
 
 * 👍  Create a python virtual environment
 * 👍  Setup AWS IAM and Lambda
@@ -308,27 +308,27 @@ Default output format [None]:
 
 Next we will zip our get_full_name.py file 
 ```
-zip get_full_name.zip test_lambda.py
+zip test_lambda.zip test_lambda.py
 ```
 
 Then we will update our lambda function.  This says Hey Lambda, I am update your function named westy_python_lambda 
 with the contents of test_lambda.zip
 ```
-aws lambda update-function-code --function-name westy_python_lambda -zip-file fileb://test_lambda.zip
+aws lambda update-function-code --function-name westy_python_lambda_func --zip-file fileb://test_lambda.zip
 ```
 Next we need to update the function configuration.  This says Hey Lambda, I am update the configuration of your function
 ```
-aws lambda update-function-configuration --function-name westy_python_lambda --handler test_lambda.lambda_handler
+aws lambda update-function-configuration --function-name westy_python_lambda_func --handler test_lambda.lambda_handler
 ```
 
 To simplify, create a MakeFile
 ```
 upload:
 	echo "Preparing zip file for upload..."
-        zip get_full_name.zip test_lambda.py
+        zip test_lambda.zip test_lambda.py
         echo "Updating Lambda code"
-	aws lambda update-function-code --function-name westy_python_lambda -zip-file fileb://test_lambda.zip
-        aws lambda update-function-configuration --function-name westy_python_lambda --handler test_lambda.lambda_handler
+	aws lambda update-function-code --function-name westy_python_lambda_func -zip-file fileb://test_lambda.zip
+        aws lambda update-function-configuration --function-name westy_python_lambda_fun --handler test_lambda.lambda_handler
 run:
 	python ./invoke_lambda.py
 ```
